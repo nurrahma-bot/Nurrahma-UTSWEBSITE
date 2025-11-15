@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | EduArt</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #1b0a2e, #12041f, #1b003b);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        color: white;
+      }
+
+      /* Artistic Glows */
+      .art-glow {
+        position: absolute;
+        width: 450px;
+        height: 450px;
+        border-radius: 50%;
+        filter: blur(180px);
+        opacity: 0.5;
+        z-index: -1;
+      }
+      .g1 {
+        background: #d500f9;
+        top: -10%;
+        left: -5%;
+      }
+      .g2 {
+        background: #00e5ff;
+        bottom: -10%;
+        right: -5%;
+      }
+      .g3 {
+        background: #ff007f;
+        top: 40%;
+        right: 20%;
+      }
+
+      .register-card {
+        background: rgba(30, 0, 50, 0.6);
+        padding: 40px;
+        width: 420px;
+        border-radius: 16px;
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 0 25px rgba(255, 0, 230, 0.2);
+        text-align: center;
+        animation: fadeIn 0.8s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .register-card h2 {
+        margin-bottom: 25px;
+        font-weight: 600;
+        color: #e6b3ff;
+        letter-spacing: 1px;
+        text-shadow: 0 0 12px #b400ff;
+      }
+
+      .input-box {
+        width: 100%;
+        margin-bottom: 18px;
+        text-align: left;
+      }
+
+      .input-box input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: white;
+        font-size: 15px;
+        outline: none;
+        transition: 0.3s;
+      }
+
+      .input-box input:focus {
+        border-color: #ff3bd4;
+        box-shadow: 0 0 12px #ff3bd4;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #ff00c8, #a600ff, #5900ff);
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 16px;
+        box-shadow: 0 0 12px rgba(255, 0, 200, 0.4);
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 16px #ff00e1;
+      }
+
+      .login-link {
+        margin-top: 15px;
+        font-size: 14px;
+      }
+
+      .login-link a {
+        color: #ff9eff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .login-link a:hover {
+        text-decoration: underline;
+      }
+
+      .social-icons {
+        margin-top: 25px;
+      }
+
+      .social-icons i {
+        font-size: 20px;
+        margin: 0 10px;
+        cursor: pointer;
+        transition: 0.3s;
+        padding: 10px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .social-icons i:hover {
+        color: #ff00e1;
+        border-color: #ff00e1;
+        box-shadow: 0 0 12px #ff00e1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="art-glow g1"></div>
+    <div class="art-glow g2"></div>
+    <div class="art-glow g3"></div>
+
+    <div class="register-card">
+      <h2>Daftar EduArt</h2>
+
+      <form onsubmit="goLogin(event)">
+        <div class="input-box">
+          <input type="text" placeholder="Nama Lengkap" required />
+        </div>
+
+        <div class="input-box">
+          <input type="text" placeholder="Username" required />
+        </div>
+
+        <div class="input-box">
+          <input type="email" placeholder="Email" required />
+        </div>
+
+        <div class="input-box">
+          <input type="password" placeholder="Password" required />
+        </div>
+
+        <button type="submit">Daftar</button>
+      </form>
+
+      <p class="login-link">Sudah punya akun? <a href="index.html">Login</a></p>
+
+      <div class="social-icons">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+      </div>
+    </div>
+
+    <script>
+      function goLogin(e) {
+        e.preventDefault();
+        window.location.href = "index.html"; // kembali ke login setelah daftar
+      }
+    </script>
+  </body>
+</html>

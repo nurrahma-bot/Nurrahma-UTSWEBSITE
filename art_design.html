@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Art & Design | EduArt — Games</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --bg1: #1b0a2e;
+        --bg2: #12041f;
+        --accent1: #ff00e1;
+        --accent2: #8a00ff;
+        --glass: rgba(35, 0, 55, 0.35);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, var(--bg1), var(--bg2));
+        color: #fff;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        min-height: 100vh;
+      }
+
+      /* glow */
+      .glow {
+        position: fixed;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        filter: blur(160px);
+        opacity: 0.45;
+        z-index: -1;
+      }
+      .g1 {
+        background: #d500f9;
+        top: -10%;
+        left: -5%;
+      }
+      .g2 {
+        background: #00e5ff;
+        bottom: -10%;
+        right: -5%;
+      }
+      .g3 {
+        background: #ff007f;
+        top: 40%;
+        right: 20%;
+      }
+
+      header {
+        padding: 20px 36px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 26px;
+        color: #e6b3ff;
+        text-shadow: 0 0 10px #b400ff;
+      }
+      .back-btn {
+        padding: 9px 14px;
+        background: linear-gradient(90deg, var(--accent1), var(--accent2));
+        border-radius: 10px;
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .game-selector {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin: 10px 16px;
+      }
+      .game-selector button {
+        padding: 10px 16px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--accent1), var(--accent2));
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 6px 18px rgba(255, 0, 200, 0.12);
+        transition: transform 0.18s;
+      }
+      .game-selector button:hover {
+        transform: translateY(-4px);
+      }
+
+      .wrap {
+        max-width: 1120px;
+        margin: 18px auto;
+        padding: 0 16px;
+      }
+
+      .game-panel {
+        background: var(--glass);
+        border-radius: 16px;
+        padding: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4);
+        margin-bottom: 20px;
+      }
+
+      h2 {
+        margin: 0 0 12px;
+        color: #ffb3ff;
+        text-align: center;
+        text-shadow: 0 0 8px #d500f9;
+      }
+
+      /* PUZZLE */
+      #grid {
+        display: grid;
+        grid-template-columns: repeat(3, 120px);
+        gap: 10px;
+        justify-content: center;
+        padding: 10px;
+      }
+      .piece {
+        width: 120px;
+        height: 120px;
+        border-radius: 10px;
+        cursor: grab;
+        object-fit: cover;
+        border: 2px solid rgba(255, 255, 255, 0.06);
+      }
+
+      /* COLORING */
+      #palette {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin: 8px 0;
+      }
+      .color {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      }
+
+      #coloring-area {
+        display: flex;
+        justify-content: center;
+        padding: 8px;
+      }
+
+      /* MAZE */
+      #mazeWrap {
+        display: flex;
+        justify-content: center;
+      }
+      #mazeCanvas {
+        background: #0f0f0f;
+        border-radius: 12px;
+        border: 3px solid rgba(255, 255, 255, 0.06);
+      }
+
+      /* SNAKE */
+      #snakeWrap {
+        display: flex;
+        justify-content: center;
+      }
+      #snakeCanvas {
+        background: #0f0f0f;
+        border-radius: 12px;
+        border: 3px solid rgba(255, 255, 255, 0.06);
+      }
+
+      /* MEMORY */
+      .memory-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+        gap: 12px;
+        max-width: 500px;
+        margin: 12px auto;
+      }
+      .card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.04),
+          rgba(0, 0, 0, 0.12)
+        );
+        border-radius: 10px;
+        padding: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        height: 90px;
+        border: 2px solid rgba(255, 255, 255, 0.04);
+        font-weight: 700;
+        color: #fff;
+        font-size: 16px;
+        transition: transform 0.18s, box-shadow 0.18s;
+      }
+      .card.flipped {
+        transform: rotateY(180deg);
+        box-shadow: 0 8px 20px rgba(255, 0, 200, 0.12);
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 10px;
+      }
+
+      footer {
+        padding: 18px;
+        text-align: center;
+        color: #e4cfff;
+        opacity: 0.9;
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+        margin-top: 20px;
+      }
+      a.footer-link {
+        color: #ff9dff;
+        text-decoration: none;
+      }
+      @media (max-width: 640px) {
+        #grid {
+          grid-template-columns: repeat(3, 88px);
+        }
+        .piece {
+          width: 88px;
+          height: 88px;
+        }
+      }
+      /* ============================
+   RESPONSIVE IMPROVEMENTS
+   ============================ */
+
+      /* 📱 Mobile Max 480px */
+      @media (max-width: 480px) {
+        header {
+          padding: 16px;
+          flex-direction: column;
+          gap: 8px;
+          text-align: center;
+        }
+
+        header h1 {
+          font-size: 20px;
+        }
+
+        .back-btn {
+          width: 100%;
+          text-align: center;
+        }
+
+        .game-selector {
+          flex-wrap: wrap;
+        }
+
+        .game-selector button {
+          flex: 1 1 45%;
+          font-size: 14px;
+          padding: 10px 0;
+        }
+
+        .game-panel {
+          padding: 14px;
+        }
+
+        #coloring-img {
+          width: 240px;
+          height: 240px;
+        }
+
+        #mazeCanvas,
+        #snakeCanvas {
+          width: 280px !important;
+          height: 280px !important;
+        }
+      }
+
+      /* 📱 Tablet 481px–768px */
+      @media (max-width: 768px) {
+        .game-selector {
+          flex-wrap: wrap;
+        }
+
+        .game-selector button {
+          flex: 1 1 30%;
+        }
+
+        #mazeCanvas,
+        #snakeCanvas {
+          width: 320px !important;
+          height: 320px !important;
+        }
+      }
+
+      /* 💻 Laptop kecil */
+      @media (max-width: 1024px) {
+        .wrap {
+          padding: 0 12px;
+        }
+
+        header h1 {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
+
+    <header>
+      <h1>🎨 Art & Design — Games</h1>
+      <a class="back-btn" href="dashboard.html"
+        ><i class="fa fa-arrow-left"></i> Kembali</a
+      >
+    </header>
+
+    <div class="game-selector wrap" role="tablist" aria-label="Pilih game">
+      <button data-game="puzzle">🧩 Puzzle</button>
+      <button data-game="coloring">🎨 Coloring</button>
+      <button data-game="maze">🏃 Maze Runner</button>
+      <button data-game="snake">🐍 Snake</button>
+      <button data-game="memory">🧠 Memory</button>
+    </div>
+
+    <main class="wrap">
+      <!-- PUZZLE -->
+      <section class="game-panel" id="panel-puzzle" aria-hidden="false">
+        <h2>🧩 Art Puzzle</h2>
+        <p style="text-align: center; margin: 0 0 10px; color: #ddd">
+          Tarik & tukar potongan untuk menyusun gambar.
+        </p>
+        <div id="grid" aria-live="polite"></div>
+        <div style="text-align: center; margin-top: 12px">
+          <button
+            id="shuffleBtn"
+            style="
+              padding: 8px 12px;
+              border-radius: 8px;
+              border: none;
+              background: linear-gradient(
+                90deg,
+                var(--accent1),
+                var(--accent2)
+              );
+              color: #fff;
+              cursor: pointer;
+            "
+          >
+            Acak Ulang
+          </button>
+        </div>
+      </section>
+
+      <!-- COLORING -->
+      <section
+        class="game-panel"
+        id="panel-coloring"
+        aria-hidden="true"
+        style="display: none"
+      >
+        <h2>🎨 Coloring Game</h2>
+        <p style="text-align: center; margin: 0 0 10px; color: #ddd">
+          Pilih warna lalu klik area SVG untuk mewarnai.
+        </p>
+        <div id="palette"></div>
+        <div id="coloring-area">
+          <svg
+            id="coloring-img"
+            width="320"
+            height="320"
+            viewBox="0 0 200 200"
+            role="img"
+            aria-label="Gambar mewarnai"
+          >
+            <rect
+              x="10"
+              y="10"
+              width="180"
+              height="180"
+              fill="#eee"
+              stroke="#999"
+              stroke-width="3"
+              rx="10"
+            />
+            <circle
+              cx="70"
+              cy="80"
+              r="30"
+              fill="#ddd"
+              stroke="#999"
+              stroke-width="2"
+            />
+            <circle
+              cx="130"
+              cy="80"
+              r="30"
+              fill="#ddd"
+              stroke="#999"
+              stroke-width="2"
+            />
+            <path
+              d="M40 140 L160 140 L100 180 Z"
+              fill="#ddd"
+              stroke="#999"
+              stroke-width="2"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <!-- MAZE -->
+      <section
+        class="game-panel"
+        id="panel-maze"
+        aria-hidden="true"
+        style="display: none"
+      >
+        <h2>🏃 Maze Runner</h2>
+        <p style="text-align: center; margin: 0 0 10px; color: #ddd">
+          Gunakan tombol panah (←↑→↓) untuk menuju ke pintu keluar (kotak
+          hijau).
+        </p>
+        <div id="mazeWrap">
+          <canvas id="mazeCanvas" width="360" height="360"></canvas>
+        </div>
+        <div style="text-align: center; margin-top: 10px">
+          <button
+            id="mazeReset"
+            style="
+              padding: 8px 12px;
+              border-radius: 8px;
+              border: none;
+              background: linear-gradient(
+                90deg,
+                var(--accent1),
+                var(--accent2)
+              );
+              color: #fff;
+              cursor: pointer;
+            "
+          >
+            Reset Maze
+          </button>
+        </div>
+      </section>
+
+      <!-- SNAKE -->
+      <section
+        class="game-panel"
+        id="panel-snake"
+        aria-hidden="true"
+        style="display: none"
+      >
+        <h2>🐍 Snake Game</h2>
+        <p style="text-align: center; margin: 0 0 10px; color: #ddd">
+          Panah kiri/kanan/atas/bawah untuk mengarahkan. Tangkap makanan (kotak
+          merah).
+        </p>
+        <div id="snakeWrap">
+          <canvas id="snakeCanvas" width="360" height="360"></canvas>
+        </div>
+        <div style="text-align: center; margin-top: 10px">
+          <button
+            id="snakeStart"
+            style="
+              padding: 8px 12px;
+              border-radius: 8px;
+              border: none;
+              background: linear-gradient(
+                90deg,
+                var(--accent1),
+                var(--accent2)
+              );
+              color: #fff;
+              cursor: pointer;
+            "
+          >
+            Start
+          </button>
+          <button
+            id="snakeStop"
+            style="
+              padding: 8px 12px;
+              border-radius: 8px;
+              border: none;
+              background: #444;
+              color: #fff;
+              cursor: pointer;
+              margin-left: 8px;
+            "
+          >
+            Stop
+          </button>
+        </div>
+        <p
+          id="snakeScore"
+          style="text-align: center; margin-top: 10px; color: #ddd"
+        >
+          Skor: 0
+        </p>
+      </section>
+
+      <!-- MEMORY -->
+      <section
+        class="game-panel"
+        id="panel-memory"
+        aria-hidden="true"
+        style="display: none"
+      >
+        <h2>🧠 Memory Card</h2>
+        <p style="text-align: center; margin: 0 0 10px; color: #ddd">
+          Klik dua kartu untuk mencocokkan pasangan yang sama.
+        </p>
+        <div class="memory-grid" id="memoryGrid" aria-live="polite"></div>
+        <div class="controls">
+          <button
+            id="memReset"
+            style="
+              padding: 8px 12px;
+              border-radius: 8px;
+              border: none;
+              background: linear-gradient(
+                90deg,
+                var(--accent1),
+                var(--accent2)
+              );
+              color: #fff;
+              cursor: pointer;
+            "
+          >
+            Reset
+          </button>
+        </div>
+        <p
+          id="memStatus"
+          style="text-align: center; margin-top: 10px; color: #ddd"
+        >
+          Attempts: 0 · Matches: 0
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      © 2025 EduArt — All Rights Reserved ·
+      <a class="footer-link" href="about.html">About</a> ·
+      <a class="footer-link" href="contact.html">Contact</a>
+    </footer>
+
+    <script>
+      /* -------------------------
+     Game switcher (show/hide)
+     ------------------------- */
+      const panels = {
+        puzzle: document.getElementById("panel-puzzle"),
+        coloring: document.getElementById("panel-coloring"),
+        maze: document.getElementById("panel-maze"),
+        snake: document.getElementById("panel-snake"),
+        memory: document.getElementById("panel-memory"),
+      };
+
+      function showPanel(name) {
+        Object.keys(panels).forEach((k) => {
+          if (k === name) {
+            panels[k].style.display = "block";
+            panels[k].setAttribute("aria-hidden", "false");
+          } else {
+            panels[k].style.display = "none";
+            panels[k].setAttribute("aria-hidden", "true");
+          }
+        });
+      }
+
+      document.querySelectorAll(".game-selector button").forEach((btn) => {
+        btn.addEventListener("click", () => showPanel(btn.dataset.game));
+      });
+
+      /* =================
+     PUZZLE GAME
+     ================= */
+      const GRID = document.getElementById("grid");
+      const SHUFFLE_BTN = document.getElementById("shuffleBtn");
+
+      // create puzzle pieces (9 images) and add drag/drop swapping
+      const basePics = [
+        "https://picsum.photos/300/300?1",
+        "https://picsum.photos/300/300?2",
+        "https://picsum.photos/300/300?3",
+        "https://picsum.photos/300/300?4",
+        "https://picsum.photos/300/300?5",
+        "https://picsum.photos/300/300?6",
+        "https://picsum.photos/300/300?7",
+        "https://picsum.photos/300/300?8",
+        "https://picsum.photos/300/300?9",
+      ];
+
+      function buildPuzzle() {
+        GRID.innerHTML = "";
+        const arr = basePics.slice().sort(() => Math.random() - 0.5);
+        arr.forEach((src, idx) => {
+          const img = document.createElement("img");
+          img.draggable = true;
+          img.className = "piece";
+          img.src = src;
+          img.dataset.index = idx;
+          GRID.appendChild(img);
+        });
+
+        let dragEl = null;
+        GRID.querySelectorAll(".piece").forEach((p) => {
+          p.addEventListener("dragstart", (e) => {
+            dragEl = p;
+          });
+          p.addEventListener("dragover", (e) => e.preventDefault());
+          p.addEventListener("drop", (e) => {
+            e.preventDefault();
+            if (!dragEl) return;
+            // swap src
+            const tmp = p.src;
+            p.src = dragEl.src;
+            dragEl.src = tmp;
+            dragEl = null;
+          });
+        });
+      }
+      buildPuzzle();
+      SHUFFLE_BTN.addEventListener("click", buildPuzzle);
+
+      /* =================
+     COLORING GAME
+     ================= */
+      const paletteEl = document.getElementById("palette");
+      const colors = [
+        "#ff007c",
+        "#ffae00",
+        "#00ffea",
+        "#8b00ff",
+        "#ffffff",
+        "#000000",
+        "#ffd86a",
+        "#6eff9a",
+      ];
+      let selectedColor = colors[0];
+      function buildPalette() {
+        paletteEl.innerHTML = "";
+        colors.forEach((c) => {
+          const d = document.createElement("div");
+          d.className = "color";
+          d.style.background = c;
+          d.title = c;
+          d.addEventListener("click", () => {
+            selectedColor = c;
+            // visual cue
+            paletteEl
+              .querySelectorAll(".color")
+              .forEach((x) => (x.style.transform = "scale(1)"));
+            d.style.transform = "scale(1.15)";
+          });
+          paletteEl.appendChild(d);
+        });
+        // select first
+        paletteEl.firstChild.style.transform = "scale(1.15)";
+      }
+      buildPalette();
+
+      document.getElementById("coloring-img").addEventListener("click", (e) => {
+        if (e.target && e.target.nodeName !== "svg") {
+          e.target.style.fill = selectedColor;
+        }
+      });
+
+      /* =================
+     MAZE RUNNER
+     ================= */
+      const mazeCanvas = document.getElementById("mazeCanvas");
+      const mctx = mazeCanvas.getContext("2d");
+      const cell = 20;
+      const cols = Math.floor(mazeCanvas.width / cell);
+      const rows = Math.floor(mazeCanvas.height / cell);
+      // simple static walls map: 0 empty, 1 wall
+      let mazeMap = [];
+      function generateSimpleMaze() {
+        // create empty grid
+        mazeMap = Array.from({ length: rows }, () => Array(cols).fill(0));
+        // add some walls (hardcoded corridors for simplicity)
+        for (let r = 3; r < 6; r++)
+          for (let c = 0; c < 12; c++) mazeMap[r][c] = 1;
+        for (let r = 9; r < 12; r++)
+          for (let c = 8; c < 22; c++) mazeMap[r][c] = 1;
+        for (let r = 16; r < 18; r++)
+          for (let c = 0; c < 14; c++) mazeMap[r][c] = 1;
+        // borders
+        for (let c = 0; c < cols; c++) {
+          mazeMap[0][c] = 1;
+          mazeMap[rows - 1][c] = 1;
+        }
+        for (let r = 0; r < rows; r++) {
+          mazeMap[r][0] = 1;
+          mazeMap[r][cols - 1] = 1;
+        }
+      }
+
+      let player = { x: cell * 2, y: cell * 2, size: cell - 4 };
+      const goal = {
+        x: mazeCanvas.width - cell * 3,
+        y: mazeCanvas.height - cell * 3,
+        size: cell - 6,
+      };
+
+      function drawMaze() {
+        mctx.clearRect(0, 0, mazeCanvas.width, mazeCanvas.height);
+        // draw empty background
+        mctx.fillStyle = "#0b0b0b";
+        mctx.fillRect(0, 0, mazeCanvas.width, mazeCanvas.height);
+        // walls
+        mctx.fillStyle = "#262626";
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            if (mazeMap[r][c] === 1) {
+              mctx.fillRect(c * cell, r * cell, cell, cell);
+            }
+          }
+        }
+        // goal
+        mctx.fillStyle = "#4cff7a";
+        mctx.fillRect(goal.x, goal.y, goal.size, goal.size);
+        // player
+        mctx.fillStyle = "#3bb7ff";
+        mctx.fillRect(player.x, player.y, player.size, player.size);
+      }
+
+      function canMove(newX, newY) {
+        // check collision with walls using center point
+        const cx = newX + player.size / 2;
+        const cy = newY + player.size / 2;
+        const col = Math.floor(cx / cell);
+        const row = Math.floor(cy / cell);
+        if (mazeMap[row] && mazeMap[row][col] === 1) return false;
+        return true;
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (panels.maze.getAttribute("aria-hidden") === "false") {
+          let step = 6;
+          let nx = player.x,
+            ny = player.y;
+          if (e.key === "ArrowUp") ny -= step;
+          if (e.key === "ArrowDown") ny += step;
+          if (e.key === "ArrowLeft") nx -= step;
+          if (e.key === "ArrowRight") nx += step;
+          if (canMove(nx, ny)) {
+            player.x = nx;
+            player.y = ny;
+            drawMaze();
+            checkMazeWin();
+          }
+        }
+      });
+
+      function checkMazeWin() {
+        const dx = player.x - goal.x;
+        const dy = player.y - goal.y;
+        if (Math.hypot(dx, dy) < 20) {
+          setTimeout(() => alert("🎉 Kamu keluar dari labirin!"), 50);
+          resetMaze();
+        }
+      }
+
+      function resetMaze() {
+        generateSimpleMaze();
+        player = { x: cell * 2, y: cell * 2, size: cell - 4 };
+        drawMaze();
+      }
+
+      document.getElementById("mazeReset").addEventListener("click", resetMaze);
+      resetMaze();
+
+      /* =================
+     SNAKE GAME
+     ================= */
+      const snakeCanvas = document.getElementById("snakeCanvas");
+      const sctx = snakeCanvas.getContext("2d");
+      const S = 18; // grid size
+      const COL = Math.floor(snakeCanvas.width / S);
+      const ROW = Math.floor(snakeCanvas.height / S);
+
+      let snake = [{ x: Math.floor(COL / 2), y: Math.floor(ROW / 2) }];
+      let dir = { x: 0, y: 0 };
+      let food = null;
+      let snakeInterval = null;
+      let snakeScore = 0;
+
+      function placeFood() {
+        food = {
+          x: Math.floor(Math.random() * COL),
+          y: Math.floor(Math.random() * ROW),
+        };
+        // avoid placing on snake
+        if (snake.some((s) => s.x === food.x && s.y === food.y)) placeFood();
+      }
+
+      function drawSnake() {
+        sctx.fillStyle = "#0b0b0b";
+        sctx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+        // food
+        if (food) {
+          sctx.fillStyle = "#ff4b4b";
+          sctx.fillRect(food.x * S, food.y * S, S, S);
+        }
+        // snake
+        sctx.fillStyle = "#7efcff";
+        snake.forEach((s, i) => {
+          sctx.fillRect(s.x * S, s.y * S, S - 1, S - 1);
+        });
+      }
+
+      function stepSnake() {
+        if (dir.x === 0 && dir.y === 0) return;
+        const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+        // wall collision
+        if (head.x < 0 || head.x >= COL || head.y < 0 || head.y >= ROW) {
+          stopSnake();
+          alert("Game Over!");
+          return;
+        }
+        // self collision
+        if (snake.some((seg) => seg.x === head.x && seg.y === head.y)) {
+          stopSnake();
+          alert("Game Over!");
+          return;
+        }
+        snake.unshift(head);
+        // eat food
+        if (food && head.x === food.x && head.y === food.y) {
+          snakeScore++;
+          document.getElementById("snakeScore").innerText =
+            "Skor: " + snakeScore;
+          placeFood();
+        } else {
+          snake.pop();
+        }
+        drawSnake();
+      }
+
+      function startSnake() {
+        if (snakeInterval) clearInterval(snakeInterval);
+        dir = { x: 1, y: 0 };
+        snake = [{ x: Math.floor(COL / 2), y: Math.floor(ROW / 2) }];
+        snakeScore = 0;
+        document.getElementById("snakeScore").innerText = "Skor: 0";
+        placeFood();
+        drawSnake();
+        snakeInterval = setInterval(stepSnake, 120);
+      }
+      function stopSnake() {
+        if (snakeInterval) clearInterval(snakeInterval);
+        snakeInterval = null;
+      }
+
+      document
+        .getElementById("snakeStart")
+        .addEventListener("click", startSnake);
+      document.getElementById("snakeStop").addEventListener("click", stopSnake);
+
+      window.addEventListener("keydown", (e) => {
+        if (panels.snake.getAttribute("aria-hidden") === "false") {
+          if (e.key === "ArrowUp" && dir.y !== 1) dir = { x: 0, y: -1 };
+          if (e.key === "ArrowDown" && dir.y !== -1) dir = { x: 0, y: 1 };
+          if (e.key === "ArrowLeft" && dir.x !== 1) dir = { x: -1, y: 0 };
+          if (e.key === "ArrowRight" && dir.x !== -1) dir = { x: 1, y: 0 };
+        }
+      });
+
+      /* =================
+     MEMORY MATCH
+     ================= */
+      const memoryGrid = document.getElementById("memoryGrid");
+      const memReset = document.getElementById("memReset");
+      const memStatus = document.getElementById("memStatus");
+      let memCards = [];
+      let firstCard = null;
+      let secondCard = null;
+      let lock = false;
+      let attempts = 0;
+      let matches = 0;
+
+      const icons = ["★", "♠", "♥", "✿", "◆", "☼", "♫", "⚑"]; // 8 pairs -> 16 cards
+      function buildMemory() {
+        memoryGrid.innerHTML = "";
+        firstCard = secondCard = null;
+        lock = false;
+        attempts = 0;
+        matches = 0;
+        memStatus.innerText = `Attempts: ${attempts} · Matches: ${matches}`;
+        memCards = icons.concat(icons).sort(() => Math.random() - 0.5);
+        memCards.forEach((val, idx) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.dataset.value = val;
+          card.innerText = ""; // hidden initially
+          card.addEventListener("click", () => flipCard(card));
+          memoryGrid.appendChild(card);
+        });
+      }
+
+      function flipCard(card) {
+        if (lock || card === firstCard || card.classList.contains("matched"))
+          return;
+        card.classList.add("flipped");
+        card.innerText = card.dataset.value;
+        if (!firstCard) {
+          firstCard = card;
+          return;
+        }
+        secondCard = card;
+        lock = true;
+        attempts++;
+        if (firstCard.dataset.value === secondCard.dataset.value) {
+          firstCard.classList.add("matched");
+          secondCard.classList.add("matched");
+          matches++;
+          resetSelection();
+          memStatus.innerText = `Attempts: ${attempts} · Matches: ${matches}`;
+          if (matches === icons.length)
+            setTimeout(
+              () => alert("🎉 Selamat! Semua pasangan ditemukan."),
+              200
+            );
+        } else {
+          memStatus.innerText = `Attempts: ${attempts} · Matches: ${matches}`;
+          setTimeout(() => {
+            firstCard.classList.remove("flipped");
+            secondCard.classList.remove("flipped");
+            firstCard.innerText = "";
+            secondCard.innerText = "";
+            resetSelection();
+          }, 800);
+        }
+      }
+
+      function resetSelection() {
+        firstCard = null;
+        secondCard = null;
+        lock = false;
+      }
+
+      memReset.addEventListener("click", buildMemory);
+      buildMemory();
+
+      /* initialize: show puzzle by default */
+      showPanel("puzzle");
+
+      /* Accessibility: ensure canvas focus for keyboard games */
+      document.getElementById("mazeCanvas").tabIndex = 0;
+      document.getElementById("snakeCanvas").tabIndex = 0;
+    </script>
+  </body>
+</html>

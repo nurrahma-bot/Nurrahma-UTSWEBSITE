@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload Artwork | EduArt</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #1b0a2e, #12041f, #1b003b);
+        color: white;
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      /* Glow Background */
+      .glow {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        filter: blur(170px);
+        opacity: 0.4;
+        z-index: -1;
+      }
+      .g1 {
+        background: #d500f9;
+        top: -10%;
+        left: -5%;
+      }
+      .g2 {
+        background: #00e5ff;
+        bottom: -10%;
+        right: -5%;
+      }
+      .g3 {
+        background: #ff007f;
+        top: 50%;
+        right: 20%;
+      }
+
+      /* SIDEBAR */
+      .sidebar {
+        width: 230px;
+        background: rgba(20, 0, 40, 0.6);
+        height: 100vh;
+        padding-top: 30px;
+        backdrop-filter: blur(12px);
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .sidebar h2 {
+        text-align: center;
+        color: #e6b3ff;
+        text-shadow: 0 0 8px #b400ff;
+        margin-bottom: 40px;
+      }
+
+      .menu a {
+        display: block;
+        padding: 14px 25px;
+        color: #d8c4ff;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      .menu a:hover {
+        background: rgba(255, 0, 200, 0.25);
+        border-left: 4px solid #ff4be3;
+        padding-left: 32px;
+        color: white;
+      }
+
+      /* MAIN */
+      .main {
+        flex: 1;
+        padding: 40px;
+        overflow-y: auto;
+      }
+
+      .main h1 {
+        color: #f2c2ff;
+        text-shadow: 0 0 8px #d400ff;
+        margin-bottom: 30px;
+      }
+
+      /* FORM UPLOAD */
+      .upload-box {
+        background: rgba(30, 0, 50, 0.6);
+        padding: 30px;
+        border-radius: 16px;
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        width: 70%;
+        animation: fadeIn 0.8s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .input-group {
+        margin-bottom: 18px;
+      }
+
+      .input-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 500;
+      }
+
+      .input-group input,
+      .input-group textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: white;
+        font-size: 15px;
+        outline: none;
+        transition: 0.3s;
+      }
+
+      .input-group input:focus,
+      .input-group textarea:focus {
+        border-color: #ff3bd4;
+        box-shadow: 0 0 12px #ff3bd4;
+      }
+
+      textarea {
+        height: 100px;
+        resize: none;
+      }
+
+      /* UPLOAD IMAGE PREVIEW */
+      .preview {
+        margin-top: 10px;
+        width: 100%;
+        height: 230px;
+        border-radius: 12px;
+        object-fit: cover;
+        border: 1px dashed rgba(255, 255, 255, 0.3);
+        display: none;
+      }
+
+      /* BUTTON */
+      button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #ff00c8, #a600ff, #5900ff);
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 16px;
+        box-shadow: 0 0 12px rgba(255, 0, 200, 0.4);
+        margin-top: 10px;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 16px #ff00e1;
+      }
+      /* ==========================
+   RESPONSIVE ANDROID (max 480px)
+   ========================== */
+      @media (max-width: 480px) {
+        body {
+          flex-direction: column;
+          height: auto;
+          overflow-y: auto;
+        }
+
+        /* Sidebar tetap di atas seperti menu bar */
+        .sidebar {
+          width: 100%;
+          height: auto;
+          padding: 15px 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          border-right: none;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .menu {
+          width: 100%;
+          display: flex;
+          justify-content: space-around;
+          padding: 0 10px;
+        }
+
+        .menu a {
+          font-size: 12px;
+          padding: 10px 5px;
+          border-left: none !important;
+          text-align: center;
+        }
+
+        /* Main fullwidth */
+        .main {
+          padding: 20px;
+          width: 100%;
+        }
+
+        /* Upload box otomatis full width */
+        .upload-box {
+          width: 100%;
+          padding: 20px;
+        }
+
+        /* Input lebih besar di layar HP */
+        .input-group input,
+        .input-group textarea {
+          font-size: 14px;
+          padding: 10px;
+        }
+
+        /* Preview gambar diperkecil */
+        .preview {
+          height: 180px;
+        }
+
+        button {
+          font-size: 14px;
+          padding: 10px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Glow -->
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>EduArt</h2>
+      <div class="menu">
+        <a href="dashboard.html"><i class="fa fa-home"></i> Dashboard</a>
+        <a href="gallery.html"><i class="fa fa-image"></i> Gallery</a>
+        <a href="art_design.html" class="menu-card"
+          ><i class="fa fa-paint-brush"></i> Art&Design</a
+        >
+        <a href="upload.html"><i class="fa fa-user"></i> Upload</a>
+        <a href="index.html"><i class="fa fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+      <h1>Upload Karya Seni</h1>
+
+      <div class="upload-box">
+        <form onsubmit="saveUpload(event)">
+          <div class="input-group">
+            <label>Judul Karya</label>
+            <input type="text" id="title" required />
+          </div>
+
+          <div class="input-group">
+            <label>Nama Artist</label>
+            <input type="text" id="artist" required />
+          </div>
+
+          <div class="input-group">
+            <label>Deskripsi</label>
+            <textarea id="description"></textarea>
+          </div>
+
+          <div class="input-group">
+            <label>Upload Gambar</label>
+            <input
+              type="file"
+              accept="image/*"
+              onchange="previewImage(event)"
+            />
+            <img id="imgPreview" class="preview" />
+          </div>
+
+          <button type="submit">Upload Karya</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function previewImage(event) {
+        const img = document.getElementById("imgPreview");
+        img.src = URL.createObjectURL(event.target.files[0]);
+        img.style.display = "block";
+      }
+
+      function saveUpload(e) {
+        e.preventDefault();
+
+        alert("✔ Karya berhasil diupload!\n(Tanpa database, hanya simulasi)");
+
+        window.location.href = "gallery.html";
+      }
+    </script>
+  </body>
+</html>
